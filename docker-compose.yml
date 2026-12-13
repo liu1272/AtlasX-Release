@@ -31,6 +31,12 @@ services:
       - atlasx_engine:/var/atlasx/engine
       - atlasx_updates:/app/var/updates
       - atlasx_var:/app/var
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     command: ["uvicorn", "radar.server.app:app", "--host", "0.0.0.0", "--port", "8000"]
 
   worker:
