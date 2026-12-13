@@ -1,5 +1,5 @@
-# AtlasX 二开版 v1.0.0（Docker 部署，使用预构建镜像 ghcr.io/liu1272/atlasx:1.0.0）
-# 先 docker load -i atlasx-1.0.0-docker.tar.gz（或用 ghcr pull），再 cp .env.example .env 填必填项 → docker compose up -d
+# AtlasX 二开版 v1.0.1（Docker 部署，使用预构建镜像 ghcr.io/liu1272/atlasx:1.0.1）
+# 先 docker load -i atlasx-1.0.1-docker.tar.gz（或用 ghcr pull），再 cp .env.example .env 填必填项 → docker compose up -d
 services:
   db:
     image: postgres:16
@@ -17,7 +17,7 @@ services:
       retries: 20
 
   web:
-    image: ghcr.io/liu1272/atlasx:1.0.0
+    image: ghcr.io/liu1272/atlasx:1.0.1
     restart: unless-stopped
     depends_on:
       db:
@@ -34,7 +34,7 @@ services:
     command: ["uvicorn", "radar.server.app:app", "--host", "0.0.0.0", "--port", "8000"]
 
   worker:
-    image: ghcr.io/liu1272/atlasx:1.0.0
+    image: ghcr.io/liu1272/atlasx:1.0.1
     restart: unless-stopped
     depends_on:
       db:

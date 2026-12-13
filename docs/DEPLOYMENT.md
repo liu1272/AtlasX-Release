@@ -5,8 +5,8 @@
 依赖：Docker + Docker Compose v2。
 
 ```bash
-# 1. 加载预构建镜像（tag：ghcr.io/liu1272/atlasx:1.0.0）
-docker load -i atlasx-1.0.0-docker.tar.gz
+# 1. 加载预构建镜像（tag：ghcr.io/liu1272/atlasx:1.0.1）
+docker load -i atlasx-1.0.1-docker.tar.gz
 
 # 2. 配置
 cp .env.example .env

@@ -4,13 +4,13 @@
 
 企业暴露面收集与变更监控平台 —— 二开增强版（在开源 AtlasX 0.4.2 之上，融合 substrike / icp 查询 / dirsearch 的主动收集手法）。输入域名 / IP / 网段 / 公司名，把暴露面挖出来、去噪、佐证、排序，并持续盯变化。
 
-**当前版本：1.0.0**
+**当前版本：1.0.1**
 
 ## 下载
 
 | 文件 | 说明 |
 |---|---|
-| `atlasx-1.0.0-docker.tar.gz` | 预构建 Docker 镜像（`docker load -i` 后即可用，无需本地构建） |
+| `atlasx-1.0.1-docker.tar.gz` | 预构建 Docker 镜像（`docker load -i` 后即可用，无需本地构建） |
 
 > 原生（非 Docker）部署需源码，请用**私有仓库** `liu1272/AtlasX` 自行部署。
 
@@ -19,8 +19,8 @@
 依赖：Docker + Docker Compose v2。
 
 ```bash
-# 1. 加载镜像（tag：ghcr.io/liu1272/atlasx:1.0.0）
-docker load -i atlasx-1.0.0-docker.tar.gz
+# 1. 加载镜像（tag：ghcr.io/liu1272/atlasx:1.0.1）
+docker load -i atlasx-1.0.1-docker.tar.gz
 
 # 2. 配置
 cp .env.example .env
