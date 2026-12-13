@@ -1,13 +1,11 @@
 # 部署文档
 
-## 一、Docker 部署（推荐）
+## 一、Docker 部署
 
 依赖：Docker + Docker Compose v2。
 
-### 1.1 用预构建镜像（最快）
-
 ```bash
-# 1. 加载镜像（tag：ghcr.io/liu1272/atlasx:1.0.0）
+# 1. 加载预构建镜像（tag：ghcr.io/liu1272/atlasx:1.0.0）
 docker load -i atlasx-1.0.0-docker.tar.gz
 
 # 2. 配置
@@ -21,14 +19,6 @@ cp .env.example .env
 docker compose up -d
 ```
 
-### 1.2 从源码包构建
-
-```bash
-tar -xzf atlasx-1.0.0.tar.gz && cd atlasx-1.0.0
-cp .env.example .env    # 同上填必填项
-docker compose up -d --build
-```
-
 打开 `http://<主机>:8000/`，首次登录 `adminx`（强制改密）。
 
 - 容器：`db`（postgres:16）+ `web` + `worker`。
@@ -36,26 +26,16 @@ docker compose up -d --build
 - 停止：`docker compose down`（保留数据）；清库：`docker compose down -v`。
 - worker 跑 ksubdomain 原生爆破需 `NET_RAW`（compose 已 `cap_add`），无能力时自动 DNS 回退。
 
-## 二、原生部署（不依赖 Docker）
+## 二、原生部署（非 Docker）
 
-依赖：Python ≥ 3.11、PostgreSQL 16、`uv`（或 pip）。
+原生部署需**源码**，用私有仓库：
 
 ```bash
-tar -xzf atlasx-1.0.0.tar.gz && cd atlasx-1.0.0
-
-# 1. 装依赖（uv sync 建 .venv + radar CLI；无 uv 自动回退 pip venv）
-bash bin/install.sh
-
-# 2. 配置 .env（原生部署 RADAR_DATABASE_URL 要指向你自己的 PostgreSQL）
-vim .env
-
-# 3. 初始化/迁移数据库
-.venv/bin/python scripts/docker_db_init.py
-
-# 4. 启动 / 停止 / 状态（后台守护 web + worker）
-bash scripts/daemon.sh start       # 默认 127.0.0.1:8001（RADAR_PORT 可改）
-bash scripts/daemon.sh status
-bash scripts/daemon.sh stop
+git clone https://github.com/liu1272/AtlasX.git && cd AtlasX
+bash bin/install.sh                           # uv sync + 生成 .env
+vim .env                                      # 填 MASTER_KEY / DATABASE_URL / MACHINE_ID
+.venv/bin/python scripts/docker_db_init.py    # 初始化数据库
+bash scripts/daemon.sh start                  # 启动 web + worker（默认 127.0.0.1:8001）
 ```
 
 ## 三、关键配置（.env）

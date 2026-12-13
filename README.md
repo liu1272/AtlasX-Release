@@ -1,6 +1,6 @@
 # AtlasX 二开版 · 官方发行版
 
-> 本仓库为**公开发行仓**，只存放发行物与部署文档。源码在**私有仓库** `liu1272/AtlasX`（不公开）。
+> 本仓库为**公开发行仓**，只存放发行物与部署文档。**源码在私有仓库 `liu1272/AtlasX`（不公开）**。
 
 企业暴露面收集与变更监控平台 —— 二开增强版（在开源 AtlasX 0.4.2 之上，融合 substrike / icp 查询 / dirsearch 的主动收集手法）。输入域名 / IP / 网段 / 公司名，把暴露面挖出来、去噪、佐证、排序，并持续盯变化。
 
@@ -10,38 +10,30 @@
 
 | 文件 | 说明 |
 |---|---|
-| `atlasx-1.0.0.tar.gz` | 完整源码部署包（含 Dockerfile + 源码 + 字典指纹，支持原生 / Docker 两种部署） |
-| `atlasx-1.0.0-docker.tar.gz` | 预构建 Docker 镜像（`docker load` 后即可用，省去本地构建） |
+| `atlasx-1.0.0-docker.tar.gz` | 预构建 Docker 镜像（`docker load -i` 后即可用，无需本地构建） |
 
-## 两种部署方式
+> 原生（非 Docker）部署需源码，请用**私有仓库** `liu1272/AtlasX` 自行部署。
 
-### 方式一：Docker（推荐）
+## Docker 部署
+
+依赖：Docker + Docker Compose v2。
 
 ```bash
-# A. 用预构建镜像
-docker load -i atlasx-1.0.0-docker.tar.gz    # 镜像 tag：ghcr.io/liu1272/atlasx:1.0.0
-cp .env.example .env                          # 填 RADAR_MASTER_KEY / RADAR_MACHINE_ID / 管理员口令
-docker compose up -d
+# 1. 加载镜像（tag：ghcr.io/liu1272/atlasx:1.0.0）
+docker load -i atlasx-1.0.0-docker.tar.gz
 
-# B. 或从源码包构建
-tar -xzf atlasx-1.0.0.tar.gz && cd atlasx-1.0.0
+# 2. 配置
 cp .env.example .env
-docker compose up -d --build
+# 编辑 .env，至少填：
+#   RADAR_MASTER_KEY   —— python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+#   RADAR_MACHINE_ID   —— 任意随机串（web/worker 必须一致）
+#   RADAR_DEFAULT_ADMIN_PASSWORD —— 首次管理员口令
+
+# 3. 启动
+docker compose up -d
 ```
 
 打开 `http://<主机>:8000/`，首次登录 `adminx`（强制改密）。
-
-### 方式二：原生（脚本启动，不依赖 Docker）
-
-依赖 Python ≥ 3.11、PostgreSQL 16、`uv`。
-
-```bash
-tar -xzf atlasx-1.0.0.tar.gz && cd atlasx-1.0.0
-bash bin/install.sh                           # uv sync + 生成 .env
-vim .env                                      # 填 MASTER_KEY / DATABASE_URL / MACHINE_ID
-.venv/bin/python scripts/docker_db_init.py    # 初始化数据库
-bash scripts/daemon.sh start                  # 启动 web + worker
-```
 
 ## 文档
 
